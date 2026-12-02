@@ -4,7 +4,7 @@
     python3 quickstart.py 'meteor shower' --pages 2          # 只报价，不调用
     python3 quickstart.py 'meteor shower' --pages 2 --yes    # 真跑
 
-接口 youtube.videos.search，$0.002 一次，出错不收费。只用 Python 标准库，3.9 以上。
+接口 youtube.videos.search，$0.001 一次，出错不收费。只用 Python 标准库，3.9 以上。
 """
 
 from __future__ import annotations
@@ -21,7 +21,7 @@ SOURCE = "gh-youtube-api"
 SIGN_UP = f"https://dataxapi.com/zh/signin/?button={SOURCE}"
 ENDPOINT = "youtube.videos.search"
 PARAM = "query"
-PRICE = Decimal("0.002")  # 现价见 https://dataxapi.com/zh/apis/youtube/videos/search/?ref=gh-youtube-api
+PRICE = Decimal("0.001")  # 现价见 https://dataxapi.com/zh/apis/youtube/videos/search/?ref=gh-youtube-api
 
 
 def flatten(item: dict, prefix: str = "") -> dict:

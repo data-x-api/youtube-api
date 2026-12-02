@@ -2,7 +2,7 @@
 
 **YouTube API · YouTube transcripts · YouTube comments · YouTube channel videos**
 
-这个仓库是 [DataXAPI](https://dataxapi.com/zh/?ref=gh-youtube-api) 的YouTube接口说明和能直接跑的脚本：10 个接口，一把 Key，按次付费，$0.002 起，**出错不收费**。不用登录平台账号，不用 Cookie，不开浏览器。
+这个仓库是 [DataXAPI](https://dataxapi.com/zh/?ref=gh-youtube-api) 的YouTube接口说明和能直接跑的脚本：10 个接口，一把 Key，按次付费，$0.001 起，**出错不收费**。不用登录平台账号，不用 Cookie，不开浏览器。
 
 [免费拿 Key：试用最多 333 次，不用绑卡](https://dataxapi.com/zh/signin/?button=gh-youtube-api) · [全部接口文档](https://dataxapi.com/zh/apis/?ref=gh-youtube-api) · [接进 AI（MCP）](#接进-aimcp) · [English](#english)
 
@@ -14,7 +14,7 @@
 
 | 接口 | 拿到什么 | 价格 | 编号 |
 |---|---|---|---|
-| [YouTube 频道资料](https://dataxapi.com/zh/apis/youtube/channels/get/?ref=gh-youtube-api) | 按频道编号或账号名取 YouTube 频道资料：名称、简介、订阅数、视频数、总播放数、是否认证、创建日期，“关于”里列的链接（官网、其他社交账号）和频道关键词。 | $0.002 一次 | `youtube.channels.get` |
+| [YouTube 频道资料](https://dataxapi.com/zh/apis/youtube/channels/get/?ref=gh-youtube-api) | 按频道编号或账号名取 YouTube 频道资料：名称、简介、订阅数、视频数、总播放数，以及“关于”里列的链接（官网、其他社交账号）。 | $0.001 一次 | `youtube.channels.get` |
 | [YouTube 频道搜索](https://dataxapi.com/zh/apis/youtube/channels/search/?ref=gh-youtube-api) | 按搜索词找 YouTube 频道：名称、账号名、简介、订阅数、是否认证。 | $0.002 一次 | `youtube.channels.search` |
 | [YouTube 频道视频](https://dataxapi.com/zh/apis/youtube/channels/videos/list/?ref=gh-youtube-api) | 按频道编号或账号名取一页该 YouTube 频道的视频或 Shorts，可按最新或最热排：标题、简介、发布时间、播放数、点赞数、时长。 | $0.002 一次 | `youtube.channels.videos.list` |
 | [YouTube 频道帖子](https://dataxapi.com/zh/apis/youtube/channels/posts/list/?ref=gh-youtube-api) | 按频道编号或账号名取一页该 YouTube 频道“帖子”栏（原“社区”）里的帖子，从最新的开始：正文、图片、点赞数、附带的视频。 | $0.002 一次 | `youtube.channels.posts.list` |
@@ -30,8 +30,8 @@
 | 接口 | 拿到什么 | 价格 | 编号 |
 |---|---|---|---|
 | [YouTube 视频评论](https://dataxapi.com/zh/apis/youtube/videos/comments/list/?ref=gh-youtube-api) | 按视频编号或链接取一页 YouTube 评论，可按热门或最新排：正文、评论者、点赞数、回复数，以及取回复用的标识。 | $0.002 一次 | `youtube.videos.comments.list` |
-| [YouTube 视频详情](https://dataxapi.com/zh/apis/youtube/videos/get/?ref=gh-youtube-api) | 按视频编号或链接取一个 YouTube 视频：标题、简介、频道、发布时间、播放数、点赞数、评论数、时长，作者设的标签、分类、章节。 | $0.002 一次 | `youtube.videos.get` |
-| [YouTube 视频搜索](https://dataxapi.com/zh/apis/youtube/videos/search/?ref=gh-youtube-api) | 按搜索词找 YouTube 视频，可按相关或播放数排、按发布时间筛：标题、频道、播放数、时长。 | $0.002 一次 | `youtube.videos.search` |
+| [YouTube 视频详情](https://dataxapi.com/zh/apis/youtube/videos/get/?ref=gh-youtube-api) | 按视频编号或链接取一个 YouTube 视频：标题、简介、频道、发布时间、播放数、点赞数、评论数、时长，作者设的标签和分类。 | $0.001 一次 | `youtube.videos.get` |
+| [YouTube 视频搜索](https://dataxapi.com/zh/apis/youtube/videos/search/?ref=gh-youtube-api) | 按搜索词找 YouTube 视频，可按相关或播放数排、按发布时间筛：标题、频道、播放数、时长。 | $0.001 一次 | `youtube.videos.search` |
 | [YouTube 视频字幕](https://dataxapi.com/zh/apis/youtube/videos/transcript/get/?ref=gh-youtube-api) | 按视频编号或链接取 YouTube 视频的字幕全文和带时间的分段，可用 lang 指定字幕语言。 | $0.002 一次 | `youtube.videos.transcript.get` |
 
 ### 内容
@@ -143,10 +143,10 @@ Cursor、Cherry Studio、WorkBuddy 等支持远程 MCP 的客户端：
 
 YouTube API: video search, video details, comments, transcripts and channels, through one key, paid per call, no quota.
 
-No platform account, cookie or QR login. Paid per call from $0.002; errors are not charged. Free trial: up to 333 calls, no card. [Get a key](https://dataxapi.com/signin/?button=gh-youtube-api) · [All endpoints](https://dataxapi.com/apis/?ref=gh-youtube-api) · MCP: `https://api.dataxapi.com/mcp`.
+No platform account, cookie or QR login. Paid per call from $0.001; errors are not charged. Free trial: up to 333 calls, no card. [Get a key](https://dataxapi.com/signin/?button=gh-youtube-api) · [All endpoints](https://dataxapi.com/apis/?ref=gh-youtube-api) · MCP: `https://api.dataxapi.com/mcp`.
 
 ## License
 
 MIT
 
-<sub>接口和价格取自 DataXAPI 的目录 89184f60447002f5、价格版本 49；以 [dataxapi.com/zh/apis](https://dataxapi.com/zh/apis/?ref=gh-youtube-api) 为准。</sub>
+<sub>接口和价格取自 DataXAPI 的目录 81e768470ceac4fe、价格版本 59；以 [dataxapi.com/zh/apis](https://dataxapi.com/zh/apis/?ref=gh-youtube-api) 为准。</sub>
