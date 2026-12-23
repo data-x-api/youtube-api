@@ -148,12 +148,120 @@ Cursor、Cherry Studio、WorkBuddy 等支持远程 MCP 的客户端：
 
 ## English
 
-YouTube API: video search, video details, comments, transcripts and channels, through one key, paid per call, no quota.
+The YouTube API from DataXAPI searches YouTube videos, Shorts and channels and reads video details, comments, transcripts and a channel's uploads as JSON. There are 12 endpoints from $0.001 a call, with no Google Cloud project and no daily quota. Errors are not charged.
 
-No platform account, cookie or QR login. Paid per call from $0.001; errors are not charged. Free trial: up to 333 calls, no card. [Get a key](https://dataxapi.com/signin/?button=gh-youtube-api) · [All endpoints](https://dataxapi.com/apis/?ref=gh-youtube-api) · MCP: `https://api.dataxapi.com/mcp`.
+[Get a key](https://dataxapi.com/signin/?button=gh-youtube-api) (free trial of up to 333 calls, no card) · [All endpoints](https://dataxapi.com/apis/?ref=gh-youtube-api) · [Prices](https://dataxapi.com/prices.json?ref=gh-youtube-api)
+
+### All 12 endpoints
+
+#### Videos
+
+| Endpoint | What you get | Price | ID |
+|---|---|---|---|
+| [YouTube video comments](https://dataxapi.com/apis/youtube/videos/comments/list/?ref=gh-youtube-api) | Get a page of comments on a YouTube video by ID or link, top or newest first: text, commenter, likes, reply count, and the token that gets a comment's replies. | $0.002 a call | `youtube.videos.comments.list` |
+| [YouTube video detail](https://dataxapi.com/apis/youtube/videos/get/?ref=gh-youtube-api) | Get one YouTube video by ID or link: title, description, channel, time published, view, like and comment counts, length, and the tags its author set and its category. | $0.001 a call | `youtube.videos.get` |
+| [YouTube video search](https://dataxapi.com/apis/youtube/videos/search/?ref=gh-youtube-api) | Find YouTube videos by search terms, by relevance or by views, within a time window: title, channel, views, length. | $0.001 a call | `youtube.videos.search` |
+| [YouTube video transcript](https://dataxapi.com/apis/youtube/videos/transcript/get/?ref=gh-youtube-api) | Get the transcript of a YouTube video by ID or link: the whole text and timed segments. lang chooses the language of the captions. | $0.002 a call | `youtube.videos.transcript.get` |
+| [YouTube video and audio files](https://dataxapi.com/apis/youtube/videos/media/get/?ref=gh-youtube-api) | Get the file of every video and audio quality of a YouTube video by ID: address, resolution, bitrate, size and expiry. | $0.0015 a call | `youtube.videos.media.get` |
+
+#### Posts
+
+| Endpoint | What you get | Price | ID |
+|---|---|---|---|
+| [YouTube post detail](https://dataxapi.com/apis/youtube/posts/get/?ref=gh-youtube-api) | Get one YouTube channel post (once a Community post) by ID or link: text, channel, pictures, likes, the video it carries. | $0.002 a call | `youtube.posts.get` |
+
+#### Channels
+
+| Endpoint | What you get | Price | ID |
+|---|---|---|---|
+| [YouTube channel profile](https://dataxapi.com/apis/youtube/channels/get/?ref=gh-youtube-api) | Get a YouTube channel by ID or handle: name, description, subscriber count, video count, total views, and the links its About section lists (its website, its other social accounts). | $0.001 a call | `youtube.channels.get` |
+| [YouTube channel search](https://dataxapi.com/apis/youtube/channels/search/?ref=gh-youtube-api) | Find YouTube channels by search terms: name, handle, description, subscriber count, verification. | $0.002 a call | `youtube.channels.search` |
+| [YouTube channel videos](https://dataxapi.com/apis/youtube/channels/videos/list/?ref=gh-youtube-api) | Get a page of a YouTube channel's videos or Shorts by channel ID or handle, newest or most viewed first: title, description, time published, views, likes, length. | $0.002 a call | `youtube.channels.videos.list` |
+| [YouTube channel posts](https://dataxapi.com/apis/youtube/channels/posts/list/?ref=gh-youtube-api) | Get a page of the posts on a YouTube channel's Posts tab (once Community) by channel ID or handle, newest first: text, pictures, likes, the video a post carries. | $0.002 a call | `youtube.channels.posts.list` |
+
+#### Comments
+
+| Endpoint | What you get | Price | ID |
+|---|---|---|---|
+| [YouTube comment replies](https://dataxapi.com/apis/youtube/comments/replies/list/?ref=gh-youtube-api) | Get a page of the replies to a YouTube comment, by the replies token the comment list gives: text, replier, likes. | $0.002 a call | `youtube.comments.replies.list` |
+
+#### Shorts
+
+| Endpoint | What you get | Price | ID |
+|---|---|---|---|
+| [YouTube Shorts search](https://dataxapi.com/apis/youtube/shorts/search/?ref=gh-youtube-api) | Search only YouTube Shorts by keyword: title, views and link, up to 50 a call. | $0.002 a call | `youtube.shorts.search` |
+
+### Quick start
+
+[Create a key](https://dataxapi.com/signin/?button=gh-youtube-api), then:
+
+```bash
+export DATAXAPI_API_KEY=dx_...
+curl -G "https://api.dataxapi.com/v1/youtube/videos/search" \
+  -H "Authorization: Bearer $DATAXAPI_API_KEY" \
+  --data-urlencode 'query=meteor shower'
+```
+
+The same call in Python:
+
+```python
+# pip install dataxapi
+from dataxapi import DataXAPI
+
+dx = DataXAPI()  # reads DATAXAPI_API_KEY
+result = dx.youtube.videos.search(query="meteor shower")
+print(result["data"])
+```
+
+Every endpoint answers in one shape: a list in `data.items` or one object in `data.item`, the next page in `page.next_cursor`, what the call cost in `meta.billing.amount`. A field the platform does not give is `null` and named in `meta.unavailable`.
+
+### Use it in Claude, Cursor or ChatGPT (MCP)
+
+Claude Code:
+
+```bash
+claude mcp add --transport http --scope user dataxapi https://api.dataxapi.com/mcp --header "Authorization: Bearer $DATAXAPI_API_KEY"
+```
+
+Cursor, in `~/.cursor/mcp.json`:
+
+```json
+{
+  "mcpServers": {
+    "dataxapi": {
+      "url": "https://api.dataxapi.com/mcp",
+      "headers": {
+        "Authorization": "Bearer dx_..."
+      }
+    }
+  }
+}
+```
+
+ChatGPT and Claude on the web or desktop: add a custom connector with the address `https://api.dataxapi.com/mcp` and sign in to DataXAPI when asked. No key to paste.
+
+Then ask in plain words, for example: "Get the transcript of this YouTube video, sum it up, and list what the top comments disagree with." Your AI can look up endpoints and prices free before it spends anything.
+
+### Questions
+
+**Do I need a Google account or a Google Cloud project?**
+
+No. One DataXAPI key is all you need. You sign up with an email address or a Google account.
+
+**Am I charged when a call fails?**
+
+No, errors are not charged. `meta.billing.amount` in each answer is what that call cost, in US dollars.
+
+**How do I get the next page?**
+
+Where an answer has a `page.next_cursor`, send it back as `cursor` with the same parameters. Each page is a call of its own.
+
+**How is this different from the YouTube Data API?**
+
+The [YouTube Data API](https://developers.google.com/youtube/v3/determine_quota_cost) costs nothing to call but spends a daily quota: by default 100 searches, and 10,000 units for everything else. DataXAPI has no daily quota, at $0.001 for a search, and returns the transcript of any public video that has captions.
 
 ## License
 
 MIT
 
-<sub>接口和价格取自 DataXAPI 的目录 2fc4129fe827083f、价格版本 121；以 [dataxapi.com/zh/apis](https://dataxapi.com/zh/apis/?ref=gh-youtube-api) 为准。</sub>
+<sub>接口和价格取自 DataXAPI 的目录 903644e396e7436a、价格版本 131；以 [dataxapi.com/zh/apis](https://dataxapi.com/zh/apis/?ref=gh-youtube-api) 为准。</sub>
