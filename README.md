@@ -103,6 +103,10 @@ curl -G "https://api.dataxapi.com/v1/youtube/videos/search" \
 |---|---|---|
 | [quickstart.py](examples/quickstart.py) | 取几页结果，存成 CSV | `cd examples && python3 quickstart.py 'meteor shower'` |
 
+更完整的小工具：
+
+- [data-x-api/bulk-video-transcripts](https://github.com/data-x-api/bulk-video-transcripts)：批量把 YouTube 视频转成文字：贴一批链接或给一个博主，每条一份逐字稿，另有总表
+
 ## 接进 AI（MCP）
 
 Claude Code：
@@ -260,8 +264,12 @@ Where an answer has a `page.next_cursor`, send it back as `cursor` with the same
 
 The [YouTube Data API](https://developers.google.com/youtube/v3/determine_quota_cost) costs nothing to call but spends a daily quota: by default 100 searches, and 10,000 units for everything else. DataXAPI has no daily quota, at $0.001 for a search, and returns the transcript of any public video that has captions.
 
+**How do I get YouTube transcripts in bulk?**
+
+Paste a list of links, or a channel's page, into [bulk-video-transcripts](https://github.com/data-x-api/bulk-video-transcripts): one command writes a Markdown file per video and a table, and shows the price first.
+
 ## License
 
 MIT
 
-<sub>接口和价格取自 DataXAPI 的目录 3e91a9267e4d952f、价格版本 133；以 [dataxapi.com/zh/apis](https://dataxapi.com/zh/apis/?ref=gh-youtube-api) 为准。</sub>
+<sub>接口和价格取自 DataXAPI 的目录 4e34a985f1009b3f、价格版本 144；以 [dataxapi.com/zh/apis](https://dataxapi.com/zh/apis/?ref=gh-youtube-api) 为准。</sub>
