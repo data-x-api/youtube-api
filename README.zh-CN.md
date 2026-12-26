@@ -110,13 +110,13 @@ Cursor、Cherry Studio、WorkBuddy 等支持远程 MCP 的客户端：
 
 ### 做出海营销，海外社媒数据用什么 API 划算：X、TikTok、Instagram、YouTube、Reddit 每 1,000 条价格对比
 
-五个平台各取 1,000 条帖子或视频，用 DataXAPI 从 $0.05（YouTube 搜索）到 $0.168（Instagram 账号帖子），一把 Key 全部覆盖，按次付费、不用订阅。Apify 上最多人用的程序，免费套餐每千条 $1.15 到 $4.00；Bright Data 每千条 $1.5。官方接口：X 每千条 $5；YouTube 免费但按每天配额；TikTok、Instagram、Reddit 的官方接口要审核，或不对商业用途开放（2026-12-03 读取各家页面）。
+五个平台各取 1,000 条帖子或视频，用 DataXAPI 从 $0.05（YouTube 搜索）到 $0.168（Instagram 账号帖子），一把 Key 全部覆盖，按次付费、不用订阅。Apify 上最多人用的程序，免费套餐每千条 $1.15 到 $4.00；Bright Data 每千条 $1.5。官方接口：X 每千条 $5；YouTube 免费但按每天配额；TikTok、Instagram、Reddit 的官方接口要审核，或不对商业用途开放（2026-12-03 读取各家页面）。试用金 $0.1，按所选接口单价扣费，失败不收费。
 
 完整说明：https://dataxapi.com/zh/answers/social-media-data-api-price-per-1000-posts/?ref=gh-youtube-api
 
 ### 海外社媒数据接口怎么选：TikTok、Instagram、YouTube、X、Reddit、LinkedIn、Facebook、Threads 一张表说清
 
-先看你要的是自己账号的后台数据，还是别人公开的内容。后一种，DataXAPI 同一把 Key 能查这八个平台的公开内容，搜一次 TikTok 视频 $0.002，1,000 条 X 帖子约 $0.1，1,000 条 TikTok 视频约 $0.068，不用各平台的开发者账号。要分析评论原文，按下面的表选入口。
+先看你要的是自己账号的后台数据，还是别人公开的内容。后一种，DataXAPI 同一把 Key 能查这八个平台的公开内容，搜一次 TikTok 视频 $0.002，1,000 条 X 帖子约 $0.1，1,000 条 TikTok 视频约 $0.068，不用各平台的开发者账号。要分析评论原文，按下面的表选入口。试用金 $0.1，按所选接口单价扣费，失败不收费。
 
 完整说明：https://dataxapi.com/zh/answers/overseas-social-media-data-api-how-to-choose/?ref=gh-youtube-api
 
@@ -149,4 +149,4 @@ Cursor、Cherry Studio、WorkBuddy 等支持远程 MCP 的客户端：
 
 MIT
 
-<sub>接口和价格取自 DataXAPI 的目录 2ab257e9aaf88344、价格版本 161；以 [dataxapi.com/zh/apis](https://dataxapi.com/zh/apis/?ref=gh-youtube-api) 为准。</sub>
+<sub>接口和价格取自 DataXAPI 的目录 bcc5f20474afd972、价格版本 169；以 [dataxapi.com/zh/apis](https://dataxapi.com/zh/apis/?ref=gh-youtube-api) 为准。</sub>
