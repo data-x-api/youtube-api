@@ -4,7 +4,7 @@
 
 不用建 Google Cloud 项目，也没有每日配额。用代码或 AI 搜 YouTube 视频和频道，下载字幕，导出评论，列出一个频道的全部视频。12 个接口，一把 [DataXAPI](https://dataxapi.com/zh/?ref=gh-youtube-api) Key 都能调，按次付费，$0.001 起，**出错不收费**。不用登录平台账号，不用 Cookie，不开浏览器。
 
-[免费拿 Key：注册送 $0.10 试用，在这里最多 100 次，不用绑卡](https://dataxapi.com/zh/signin/?button=gh-youtube-api) · [全部接口文档](https://dataxapi.com/zh/apis/?ref=gh-youtube-api) · [接进 AI（MCP）](#接进-aimcp)。最低充 $10，余额不过期；支持支付宝、微信支付和银行卡。
+[免费拿 Key：注册送 $0.10 试用，在这里最多 100 次，不用绑卡](https://dataxapi.com/zh/signin/?button=gh-youtube-api) · [全部接口文档](https://dataxapi.com/zh/apis/?ref=gh-youtube-api) · [一条命令接进 AI](#让-ai-直接用一条命令接好)。最低充 $10，余额不过期；支持支付宝、微信支付和银行卡。
 
 ## 能用来做什么
 
@@ -16,6 +16,20 @@
 | 导出视频评论 | [`youtube.videos.comments.list`](https://dataxapi.com/zh/apis/youtube/videos/comments/list/?ref=gh-youtube-api) | $0.002 一次 |  |
 | 搜 Shorts | [`youtube.shorts.search`](https://dataxapi.com/zh/apis/youtube/shorts/search/?ref=gh-youtube-api) | $0.002 一次 |  |
 | 看频道的订阅数和简介 | [`youtube.channels.get`](https://dataxapi.com/zh/apis/youtube/channels/get/?ref=gh-youtube-api) | $0.001 一次 |  |
+
+## 让 AI 直接用：一条命令接好
+
+WorkBuddy、Claude Code、Codex、Cursor 都能这样接。[先注册](https://dataxapi.com/zh/signin/?button=gh-youtube-api)（免费试用，不用绑卡），电脑装好 Node.js 20 以上，把要接的客户端打开过一次再退出，然后在终端运行：
+
+```bash
+npx -y dataxapi@latest connect
+```
+
+核对浏览器里的验证码，点同意就接好了，不用复制 Key。它先备份原来的配置，只加 DataXAPI 这一项；想撤销，末尾加 `--undo`。重开客户端，直接说：
+
+> 把这个 YouTube 视频的字幕取出来，总结要点，再看看评论里反对的人在说什么
+
+查接口和价格免费，可以让它先报价再取。别的客户端看[手动配置](#接进-aimcp)。
 
 ## 不写代码：网页上先免费导出
 
@@ -91,7 +105,7 @@ print(result["meta"]["billing"]["amount"])
 
 ## 接进 AI（MCP）
 
-Claude Code：
+一条命令接好的办法在[上面](#让-ai-直接用一条命令接好)。要自己配，先拿 Key。Claude Code：
 
 ```bash
 claude mcp add --transport http --scope user dataxapi https://api.dataxapi.com/mcp --header "Authorization: Bearer $DATAXAPI_API_KEY"

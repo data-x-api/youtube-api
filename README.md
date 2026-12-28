@@ -4,7 +4,7 @@ English | [简体中文](README.zh-CN.md)
 
 The YouTube API from DataXAPI searches YouTube videos, Shorts and channels and reads video details, comments, transcripts and a channel's uploads as JSON. There are 12 endpoints from $0.001 a call, with no Google Cloud project and no daily quota. Errors are not charged.
 
-[Get a key](https://dataxapi.com/signin/?button=gh-youtube-api) ($0.10 of free trial credit, up to 100 calls here, no card) · [All endpoints](https://dataxapi.com/apis/?ref=gh-youtube-api) · [Prices](https://dataxapi.com/pricing/?ref=gh-youtube-api) · [Use it from an AI (MCP)](#use-it-in-claude-cursor-or-chatgpt-mcp)
+[Get a key](https://dataxapi.com/signin/?button=gh-youtube-api) ($0.10 of free trial credit, up to 100 calls here, no card) · [All endpoints](https://dataxapi.com/apis/?ref=gh-youtube-api) · [Prices](https://dataxapi.com/pricing/?ref=gh-youtube-api) · [Connect your AI in one command](#let-your-ai-use-it-one-command)
 
 ## What you can do
 
@@ -16,6 +16,20 @@ The YouTube API from DataXAPI searches YouTube videos, Shorts and channels and r
 | Export the comments under a video | [`youtube.videos.comments.list`](https://dataxapi.com/apis/youtube/videos/comments/list/?ref=gh-youtube-api) | $0.002 a call |  |
 | Search Shorts | [`youtube.shorts.search`](https://dataxapi.com/apis/youtube/shorts/search/?ref=gh-youtube-api) | $0.002 a call |  |
 | Subscribers and details of a channel | [`youtube.channels.get`](https://dataxapi.com/apis/youtube/channels/get/?ref=gh-youtube-api) | $0.001 a call |  |
+
+## Let your AI use it: one command
+
+Works for Claude Code, Codex, Cursor and WorkBuddy. [Sign up](https://dataxapi.com/signin/?button=gh-youtube-api) (free trial, no card), install Node.js 20 or later, open the client once and quit it, then run:
+
+```bash
+npx -y dataxapi@latest connect
+```
+
+Check the code in your browser and approve. There is no key to copy. It backs up your config and adds only the DataXAPI entry; add `--undo` to remove it. Open the client again and ask:
+
+> Get the transcript of this YouTube video, sum it up, and list what the top comments disagree with.
+
+Looking up endpoints and prices is free, so you can have it quote first. For other clients, see [manual setup](#use-it-in-claude-cursor-or-chatgpt-mcp).
 
 ## No code: export free on the site
 
@@ -92,7 +106,7 @@ Every endpoint answers in one shape: a list in `data.items` or one object in `da
 
 ## Use it in Claude, Cursor or ChatGPT (MCP)
 
-Claude Code:
+The one-command way is [above](#let-your-ai-use-it-one-command). To set it up by hand, get a key first. Claude Code:
 
 ```bash
 claude mcp add --transport http --scope user dataxapi https://api.dataxapi.com/mcp --header "Authorization: Bearer $DATAXAPI_API_KEY"
