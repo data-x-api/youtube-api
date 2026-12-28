@@ -157,6 +157,7 @@ Where an answer has a `page.next_cursor`, send it back as `cursor` with the same
 - [bulk-video-transcripts](https://github.com/data-x-api/bulk-video-transcripts): transcripts of YouTube, TikTok and Chinese videos in bulk
 - [social-media-monitor](https://github.com/data-x-api/social-media-monitor): watch accounts and keywords every day, reports to Slack or Discord
 - [youtube-transcript-fallback](https://github.com/data-x-api/youtube-transcript-fallback): keeps youtube-transcript-api code working when YouTube blocks the server
+- [viral-video-finder](https://github.com/data-x-api/viral-video-finder): viral videos in any niche from creators with few followers, ranked by outlier score
 - Other platforms: [Douyin](https://github.com/data-x-api/douyin-api), [Xiaohongshu (RedNote)](https://github.com/data-x-api/xiaohongshu-api), [WeChat](https://github.com/data-x-api/wechat-api), [WeChat Channels](https://github.com/data-x-api/wechat-channels-api), [Weibo](https://github.com/data-x-api/weibo-api), [Bilibili](https://github.com/data-x-api/bilibili-api), [Zhihu](https://github.com/data-x-api/zhihu-api), [Kuaishou](https://github.com/data-x-api/kuaishou-api), [AI answers](https://github.com/data-x-api/ai-answers-api), [E-commerce](https://github.com/data-x-api/ecommerce-data-api), [TikTok](https://github.com/data-x-api/tiktok-api), [X (Twitter)](https://github.com/data-x-api/x-twitter-api), [Reddit](https://github.com/data-x-api/reddit-api), [Instagram](https://github.com/data-x-api/instagram-api), [Ad libraries](https://github.com/data-x-api/ad-library-api)
 - [Guides and every endpoint's page](https://github.com/data-x-api/dataxapi)
 
@@ -164,4 +165,4 @@ Where an answer has a `page.next_cursor`, send it back as `cursor` with the same
 
 MIT
 
-<sub>Endpoints and prices from the DataXAPI catalog 1c94505808e40aac, price book 190; [dataxapi.com/apis](https://dataxapi.com/apis/?ref=gh-youtube-api) has the current ones.</sub>
+<sub>Endpoints and prices from the DataXAPI catalog 9194569bbaff070c, price book 191; [dataxapi.com/apis](https://dataxapi.com/apis/?ref=gh-youtube-api) has the current ones.</sub>
