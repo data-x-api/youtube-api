@@ -2,7 +2,7 @@
 
 简体中文 | [English](README.md)
 
-不用建 Google Cloud 项目，也没有每日配额。用代码或 AI 搜 YouTube 视频和频道，下载字幕，导出评论，列出一个频道的全部视频。12 个接口，一把 [DataXAPI](https://dataxapi.com/zh/?ref=gh-youtube-api) Key 都能调，按次付费，$0.001 起，**出错不收费**。不用登录平台账号，不用 Cookie，不开浏览器。
+不用建 Google Cloud 项目，也没有每日配额。用代码或 AI 搜 YouTube 视频和频道，下载字幕，导出评论，列出一个频道的全部视频。13 个接口，一把 [DataXAPI](https://dataxapi.com/zh/?ref=gh-youtube-api) Key 都能调，按次付费，$0.001 起，**出错不收费**。不用登录平台账号，不用 Cookie，不开浏览器。
 
 [免费拿 Key：注册送 $0.10 试用，在这里最多 100 次，不用绑卡](https://dataxapi.com/zh/signin/?button=gh-youtube-api) · [全部接口文档](https://dataxapi.com/zh/apis/?ref=gh-youtube-api) · [一条命令接进 AI](#让-ai-直接用一条命令接好)。最低充 $10，余额不过期；支持支付宝、微信支付和银行卡。
 
@@ -86,7 +86,7 @@ print(result["meta"]["billing"]["amount"])
 
 每个接口都是同一种结构：列表在 `data.items`，单个在 `data.item`，下一页用 `page.next_cursor`，这次扣了多少在 `meta.billing.amount`，平台不给的字段为 `null` 并在 `meta.unavailable` 里写明。
 
-## 全部 12 个接口
+## 全部 13 个接口
 
 | 类别 | 接口 | 拿到什么 | 价格 | 编号 |
 |---|---|---|---|---|
@@ -95,6 +95,7 @@ print(result["meta"]["billing"]["amount"])
 | 视频 | [YouTube 视频评论](https://dataxapi.com/zh/apis/youtube/videos/comments/list/?ref=gh-youtube-api) | 按视频编号或链接取一页 YouTube 评论，可按热门或最新排：正文、评论者、点赞数、回复数，以及取回复用的标识。 | $0.002 一次 | `youtube.videos.comments.list` |
 | 视频 | [YouTube 视频详情](https://dataxapi.com/zh/apis/youtube/videos/get/?ref=gh-youtube-api) | 按视频编号或链接取一个 YouTube 视频：标题、简介、频道、发布时间、播放数、点赞数、评论数、时长，作者设的标签和分类。 | $0.001 一次 | `youtube.videos.get` |
 | 视频 | [YouTube 视频音频文件地址](https://dataxapi.com/zh/apis/youtube/videos/media/get/?ref=gh-youtube-api) | 用视频编号取 YouTube 视频每一档画质和音频的文件地址、分辨率、码率、大小和过期时间。 | $0.0015 一次 | `youtube.videos.media.get` |
+| 视频 | [YouTube 视频回看热度曲线](https://dataxapi.com/zh/apis/youtube/videos/replays/list/?ref=gh-youtube-api) | 按视频编号取约 100 段回看曲线，给每段起点、时长（毫秒）与相对强度，可对齐字幕定位高能片段，强度不代表人数。 | $0.003 一次 | `youtube.videos.replays.list` |
 | 频道 | [YouTube 频道视频](https://dataxapi.com/zh/apis/youtube/channels/videos/list/?ref=gh-youtube-api) | 按频道编号或账号名取一页该 YouTube 频道的视频或 Shorts，可按最新或最热排：标题、简介、发布时间、播放数、点赞数、时长。 | $0.002 一次 | `youtube.channels.videos.list` |
 | 频道 | [YouTube 频道资料](https://dataxapi.com/zh/apis/youtube/channels/get/?ref=gh-youtube-api) | 按频道编号或账号名取 YouTube 频道资料：名称、简介、订阅数、视频数、总播放数，以及“关于”里列的链接（官网、其他社交账号）。 | $0.001 一次 | `youtube.channels.get` |
 | 频道 | [YouTube 频道搜索](https://dataxapi.com/zh/apis/youtube/channels/search/?ref=gh-youtube-api) | 按搜索词找 YouTube 频道：名称、账号名、简介、订阅数、是否认证。 | $0.002 一次 | `youtube.channels.search` |
@@ -172,4 +173,4 @@ Cursor、Cherry Studio、WorkBuddy 等支持远程 MCP 的客户端：
 
 MIT
 
-<sub>接口和价格取自 DataXAPI 的目录 567d45f03acc203c、价格版本 192；以 [dataxapi.com/zh/apis](https://dataxapi.com/zh/apis/?ref=gh-youtube-api) 为准。</sub>
+<sub>接口和价格取自 DataXAPI 的目录 25282316053e765a、价格版本 196；以 [dataxapi.com/zh/apis](https://dataxapi.com/zh/apis/?ref=gh-youtube-api) 为准。</sub>

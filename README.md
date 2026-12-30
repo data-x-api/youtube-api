@@ -2,7 +2,7 @@
 
 English | [简体中文](README.zh-CN.md)
 
-The YouTube API from DataXAPI searches YouTube videos, Shorts and channels and reads video details, comments, transcripts and a channel's uploads as JSON. There are 12 endpoints from $0.001 a call, with no Google Cloud project and no daily quota. Errors are not charged.
+The YouTube API from DataXAPI searches YouTube videos, Shorts and channels and reads video details, comments, transcripts and a channel's uploads as JSON. There are 13 endpoints from $0.001 a call, with no Google Cloud project and no daily quota. Errors are not charged.
 
 [Get a key](https://dataxapi.com/signin/?button=gh-youtube-api) ($0.10 of free trial credit, up to 100 calls here, no card) · [All endpoints](https://dataxapi.com/apis/?ref=gh-youtube-api) · [Prices](https://dataxapi.com/pricing/?ref=gh-youtube-api) · [Connect your AI in one command](#let-your-ai-use-it-one-command)
 
@@ -87,7 +87,7 @@ Fields of each item: `id`, `url`, `type`, `title`, `author.id`, `author.name`, `
 
 Every endpoint answers in one shape: a list in `data.items` or one object in `data.item`, the next page in `page.next_cursor`, what the call cost in `meta.billing.amount`. A field the platform does not give is `null` and named in `meta.unavailable`.
 
-## All 12 endpoints
+## All 13 endpoints
 
 | Group | Endpoint | What you get | Price | ID |
 |---|---|---|---|---|
@@ -96,6 +96,7 @@ Every endpoint answers in one shape: a list in `data.items` or one object in `da
 | Videos | [YouTube video comments](https://dataxapi.com/apis/youtube/videos/comments/list/?ref=gh-youtube-api) | Get a page of comments on a YouTube video by ID or link, top or newest first: text, commenter, likes, reply count, and the token that gets a comment's replies. | $0.002 a call | `youtube.videos.comments.list` |
 | Videos | [YouTube video detail](https://dataxapi.com/apis/youtube/videos/get/?ref=gh-youtube-api) | Get one YouTube video by ID or link: title, description, channel, time published, view, like and comment counts, length, and the tags its author set and its category. | $0.001 a call | `youtube.videos.get` |
 | Videos | [YouTube video and audio files](https://dataxapi.com/apis/youtube/videos/media/get/?ref=gh-youtube-api) | Get the file of every video and audio quality of a YouTube video by ID: address, resolution, bitrate, size and expiry. | $0.0015 a call | `youtube.videos.media.get` |
+| Videos | [YouTube most replayed segments](https://dataxapi.com/apis/youtube/videos/replays/list/?ref=gh-youtube-api) | Get about 100 replay intervals with relative intensity, start and duration in milliseconds. | $0.003 a call | `youtube.videos.replays.list` |
 | Posts | [YouTube post detail](https://dataxapi.com/apis/youtube/posts/get/?ref=gh-youtube-api) | Get one YouTube channel post (once a Community post) by ID or link: text, channel, pictures, likes, the video it carries. | $0.002 a call | `youtube.posts.get` |
 | Channels | [YouTube channel videos](https://dataxapi.com/apis/youtube/channels/videos/list/?ref=gh-youtube-api) | Get a page of a YouTube channel's videos or Shorts by channel ID or handle, newest or most viewed first: title, description, time published, views, likes, length. | $0.002 a call | `youtube.channels.videos.list` |
 | Channels | [YouTube channel profile](https://dataxapi.com/apis/youtube/channels/get/?ref=gh-youtube-api) | Get a YouTube channel by ID or handle: name, description, subscriber count, video count, total views, and the links its About section lists (its website, its other social accounts). | $0.001 a call | `youtube.channels.get` |
@@ -179,4 +180,4 @@ Where an answer has a `page.next_cursor`, send it back as `cursor` with the same
 
 MIT
 
-<sub>Endpoints and prices from the DataXAPI catalog 567d45f03acc203c, price book 192; [dataxapi.com/apis](https://dataxapi.com/apis/?ref=gh-youtube-api) has the current ones.</sub>
+<sub>Endpoints and prices from the DataXAPI catalog 25282316053e765a, price book 196; [dataxapi.com/apis](https://dataxapi.com/apis/?ref=gh-youtube-api) has the current ones.</sub>
